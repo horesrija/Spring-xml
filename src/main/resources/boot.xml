@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="p" class="com.example.Project">
+        <property name="projno" value="100"/>
+        <property name="projTech" value="Spring"/>
+    </bean>
+    <bean id="r" class="com.example.Employee">
+        <constructor-arg name="empno" value="30"/>
+        <constructor-arg name="name" value="Srija"/>
+        <constructor-arg name="proj" ref="p"/>
+    </bean>
+    <bean id="m" class="com.example.Manager">
+        <property name="mno" value="88"/>
+        <property name="mname" value="Krish"/>
+        <property name="skills">
+            <list>
+                <value>Java</value>
+                <value>AI</value>
+                <value>HTML</value>
+                <value>SQL</value>
+            </list>
+        </property>
+        <property name="salaryDetails">
+            <map>
+                <entry key="basicsalary" value="10000"/>
+                <entry key="allowance" value="2000"/>
+                <entry key="deduction" value="200"/>
+            </map>
+        </property>
+        <property name="emails">
+            <set>
+                <value>s@gmail.com</value>
+                <value>k@gmail.com</value>
+            </set>
+        </property>
+    </bean>
+    <bean id="id1" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+        <property name="driverClassName"  value="oracle.jdbc.OracleDriver"/>
+        <property name="url" value="jdbc:oracle:thin:@localhosy:1521:FREE"/>
+        <property name="username" value="c##scott"/>
+        <property name="password" value="tiger"/>
+    </bean>
+    <bean id="id2" class="org.springframework.jdbc.core.JdbcTemplate">
+        <constructor-arg>
+            <ref bean="id1"/>
+        </constructor-arg>
+    </bean>
+    <bean id="id3" class="com.example.Jdbc">
+        <property name="jt">
+            <ref bean="id2"/>
+        </property>
+    </bean>
+
+</beans>
